@@ -59,8 +59,16 @@ Verdict: Not ready
 | Security | [iam-review](skills/iam-review/SKILL.md) | Tighten access on AWS, Azure or Google Cloud | Ranked findings and a smaller policy |
 | AI | [agent-safety-review](skills/agent-safety-review/SKILL.md) | Assess an AI agent before production | Tool table, misuse examples, release conditions |
 | MCP | [mcp-server-review](skills/mcp-server-review/SKILL.md) | Check an MCP server before installing it | Install verdict with file and line evidence |
+| AI | [agent-boundary-review](skills/agent-boundary-review/SKILL.md) | Check that an agent stays on its task | Verdict, and which limits are real |
+| AI | [agent-identity-review](skills/agent-identity-review/SKILL.md) | Find unowned agents and unused access | Removal list and questions for owners |
+| AI | [rag-permission-review](skills/rag-permission-review/SKILL.md) | Find out if AI search can leak documents | Verdict and test cases to add |
+| AI | [mobile-ai-backend-review](skills/mobile-ai-backend-review/SKILL.md) | Check how an app calls an AI model | Whether a stranger could use it, and the fix |
 | Infrastructure | [change-review](skills/change-review/SKILL.md) | Check a plan, upgrade or cutover | Readiness verdict and go or no-go checklist |
+| Infrastructure | [gpu-platform-review](skills/gpu-platform-review/SKILL.md) | Check a shared GPU platform | Whether tenants can safely share it |
+| Infrastructure | [certificate-readiness](skills/certificate-readiness/SKILL.md) | Prepare for 100-day and 47-day certificates | Renewal plan and workload |
 | Infrastructure | [virtualization-migration](skills/virtualization-migration/SKILL.md) | Plan moves between VMware, Nutanix, Hyper-V and cloud | Wave plan, blockers and runbooks |
+| Integration | [integration-review](skills/integration-review/SKILL.md) | Review connections between clouds, SaaS and agents | Risk table and the most dangerous link |
+| Integration | [integration-breach-scope](skills/integration-breach-scope/SKILL.md) | Respond to a stolen token or supplier breach | Reach, revocation order and open questions |
 | Resilience | [dr-review](skills/dr-review/SKILL.md) | Compare recovery plans with test evidence | Gap table in the order to fix |
 | Operations | [incident-triage](skills/incident-triage/SKILL.md) | Work from logs to a cause | Best explanation, evidence and next check |
 | Cost | [cloud-cost-review](skills/cloud-cost-review/SKILL.md) | Rank savings by value and risk | Savings table with the arithmetic |
@@ -109,13 +117,13 @@ Every skill has the same three parts, so reports are easy to compare:
 
 ### Token cost
 
-Claude Code estimated about 490 tokens for the eight skill descriptions, which load in every session, and 310 to 450 tokens when one skill runs. The Agent Skills guidance recommends staying under 5,000. The four agent descriptions add a little more.
+For the first eight skills, Claude Code estimated about 490 tokens for all descriptions, which load in every session, and 310 to 450 tokens when one skill runs. There are now sixteen, so expect roughly twice as much for descriptions. The Agent Skills guidance recommends staying under 5,000. The four agent descriptions add a little more.
 
 ## Compatibility
 
 | Platform | Skills | Agents | Checked |
 |---|---|---|---|
-| Claude Code | Yes, as a plugin | Yes, as a plugin | Plugin installed in version 2.1.358, and every skill was found |
+| Claude Code | Yes, as a plugin | Yes, as a plugin | Version 0.2.0 was installed in Claude Code 2.1.358, and every skill was found |
 | GitHub Copilot CLI, cloud agent and VS Code | Yes, from `.github/skills` or `.claude/skills` | Yes, from `.github/agents` | Built from GitHub's documentation, not yet tested by the author |
 | Other tools that follow the Agent Skills specification | Should load | Not covered | Not tested |
 
@@ -178,7 +186,7 @@ enterprise-ops-skills/
 ├── agents/                    the four agents for Claude Code
 ├── docs/architecture.svg
 ├── examples/                  fictional input and the report it leads to
-├── skills/                    eight skills, one folder each
+├── skills/                    sixteen skills, one folder each
 ├── tests/
 ├── CHANGELOG.md
 └── LICENSE
@@ -200,6 +208,7 @@ enterprise-ops-skills/
 - [vmware-migration-readiness](https://github.com/shankarajan/vmware-migration-readiness): find migration blockers in an inventory
 - [dr-readiness-kit](https://github.com/shankarajan/dr-readiness-kit): runbook templates and a readiness checker
 - [ai-capacity-planner](https://github.com/shankarajan/ai-capacity-planner): GPU memory and token cost
+- [mobile-ai-secure-backend](https://github.com/shankarajan/mobile-ai-secure-backend), [agent-identity-register](https://github.com/shankarajan/agent-identity-register) and [certificate-47-day-readiness](https://github.com/shankarajan/certificate-47-day-readiness): working code for three of the newer skills
 - [cloud-ai-reference-library](https://github.com/shankarajan/cloud-ai-reference-library): vendor projects worth knowing
 
 ## License and trademarks

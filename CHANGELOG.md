@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Eight new skills: agent boundaries, agent identity, RAG permissions, mobile AI backends, GPU platforms, certificates, integrations and integration breaches.
+
 ## 0.2.0
 
 - Four read-only agents for Claude Code and GitHub Copilot: cloud security, AI agent, migration and incident.
