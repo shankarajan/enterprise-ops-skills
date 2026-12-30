@@ -1,0 +1,12 @@
+{
+  "name": "shankarajan",
+  "description": "Skills for infrastructure, cloud security, AI agents and MCP.",
+  "owner": { "name": "Shankar Rajan" },
+  "plugins": [
+    {
+      "name": "enterprise-ops-skills",
+      "source": "./",
+      "description": "Review skills for infrastructure, cloud security, AI agents and MCP."
+    }
+  ]
+}

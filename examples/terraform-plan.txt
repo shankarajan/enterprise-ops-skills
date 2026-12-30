@@ -1,0 +1,15 @@
+  # aws_db_instance.orders must be replaced
+-/+ resource "aws_db_instance" "orders" {
+      ~ identifier          = "orders" -> "orders-prod" # forces replacement
+        skip_final_snapshot = true
+    }
+
+  # aws_security_group_rule.admin will be destroyed
+  - resource "aws_security_group_rule" "admin" {
+      - cidr_blocks = ["10.0.0.0/8"]
+      - from_port   = 22
+      - to_port     = 22
+      - type        = "ingress"
+    }
+
+Plan: 1 to add, 0 to change, 2 to destroy.

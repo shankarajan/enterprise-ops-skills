@@ -1,0 +1,10 @@
+{
+  "name": "enterprise-ops-skills",
+  "version": "0.1.0",
+  "description": "Review skills for infrastructure, cloud security, AI agents and MCP.",
+  "author": { "name": "Shankar Rajan" },
+  "homepage": "https://github.com/shankarajan/enterprise-ops-skills",
+  "repository": "https://github.com/shankarajan/enterprise-ops-skills",
+  "license": "MIT",
+  "keywords": ["infrastructure", "security", "iam", "mcp", "disaster-recovery"]
+}
