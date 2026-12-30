@@ -93,22 +93,11 @@ All four are limited to reading and searching. Their tool lists leave out editin
 
 ![Workflow from evidence, through Claude Code or GitHub Copilot and a skill, to a decision by an engineer](docs/architecture.svg)
 
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fenterprise-ops-skills%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fenterprise-ops-skills%2Fmain%2Fdocs%2Fworkflow.drawio)
+
 A skill is a folder with one `SKILL.md` file. The assistant always sees the name and description. It loads the full instructions only when your request matches, so unused skills cost little.
 
-```mermaid
-flowchart TD
-    U[Your request] --> A[Claude Code or GitHub Copilot]
-    D[(Skill names and descriptions<br/>always loaded)] --> A
-    A --> M{What fits?}
-    M -- Nothing --> N[Normal answer]
-    M -- One skill --> S[Load that SKILL.md]
-    M -- A large review --> G[Start an agent<br/>read-only, several skills]
-    G --> S
-    S --> B[Before you start<br/>gather evidence]
-    B --> C[Check<br/>fixed list of risks]
-    C --> R[Report<br/>verdict, evidence, unknowns]
-    R --> H[A person decides]
-```
+![How a skill is chosen and used, as a flowchart](docs/workflow.svg)
 
 Every skill has the same three parts, so reports are easy to compare:
 
@@ -187,7 +176,7 @@ enterprise-ops-skills/
 │   ├── agents/                the four agents for GitHub Copilot
 │   └── workflows/tests.yml    runs the tests on every change
 ├── agents/                    the four agents for Claude Code
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── examples/                  fictional input and the report it leads to
 ├── skills/                    nineteen skills, one folder each
 ├── tests/
@@ -209,6 +198,7 @@ enterprise-ops-skills/
 - [agent-ops-guardrails](https://github.com/shankarajan/agent-ops-guardrails): enforce approval and allow lists in code
 - [aws-security-guardrails](https://github.com/shankarajan/aws-security-guardrails) and [azure-policy-guardrails](https://github.com/shankarajan/azure-policy-guardrails): block bad changes in the cloud
 - [vmware-migration-readiness](https://github.com/shankarajan/vmware-migration-readiness): find migration blockers in an inventory
+- [vmware-to-nutanix-ahv](https://github.com/shankarajan/vmware-to-nutanix-ahv), [vmware-to-azure](https://github.com/shankarajan/vmware-to-azure) and [vmware-to-aws](https://github.com/shankarajan/vmware-to-aws): full migration guides with troubleshooting
 - [dr-readiness-kit](https://github.com/shankarajan/dr-readiness-kit): runbook templates and a readiness checker
 - [ai-capacity-planner](https://github.com/shankarajan/ai-capacity-planner): GPU memory and token cost
 - [mobile-ai-secure-backend](https://github.com/shankarajan/mobile-ai-secure-backend), [agent-identity-register](https://github.com/shankarajan/agent-identity-register) and [certificate-47-day-readiness](https://github.com/shankarajan/certificate-47-day-readiness): working code for three of the newer skills
@@ -221,4 +211,4 @@ enterprise-ops-skills/
 
 [MIT](LICENSE). Changes are listed in the [changelog](CHANGELOG.md).
 
-This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
