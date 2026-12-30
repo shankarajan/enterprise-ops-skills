@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Two new skills: Citrix and NetScaler review, and compliance evidence review.
+
 ## 0.3.0
 
 - Eight new skills: agent boundaries, agent identity, RAG permissions, mobile AI backends, GPU platforms, certificates, integrations and integration breaches.
