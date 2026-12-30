@@ -2,15 +2,15 @@
 
 [![tests](https://github.com/shankarajan/enterprise-ops-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/shankarajan/enterprise-ops-skills/actions/workflows/tests.yml)
 
-Skills that teach your AI assistant to review infrastructure work the way a careful senior engineer would. One reads a Terraform plan and tells you what it will destroy. One checks an MCP server before you install it. One asks for proof that your disaster recovery plan was tested.
+Skills and agents that teach your AI assistant to review infrastructure work the way a careful senior engineer would. One reads a Terraform plan and tells you what it will destroy. One checks an MCP server before you install it. One asks for proof that your disaster recovery plan was tested.
 
 They work with Claude Code and GitHub Copilot. Free, MIT licensed, by [Shankar Rajan](https://github.com/shankarajan).
 
-**Jump to:** [Start](#start) · [Three to try first](#three-to-try-first) · [Example](#what-a-review-looks-like) · [All skills](#all-skills) · [Architecture](#architecture) · [File tree](#file-tree) · [Add a skill](#add-your-own-skill) · [Troubleshooting](#troubleshooting) · [References](#references)
+**Jump to:** [Start](#start) · [Three to try first](#three-to-try-first) · [Example](#what-a-review-looks-like) · [Skills](#all-skills) · [Agents](#agents) · [Architecture](#architecture) · [Compatibility](#compatibility) · [Security](#security-boundaries) · [Evaluate it](#evaluate-it-yourself) · [Write your own](#write-your-own-skill) · [Troubleshooting](#troubleshooting) · [References](#references)
 
 ## Start
 
-**Claude Code**
+**Claude Code**, for all skills and agents
 
 ```text
 /plugin marketplace add shankarajan/enterprise-ops-skills
@@ -22,6 +22,8 @@ They work with Claude Code and GitHub Copilot. Free, MIT licensed, by [Shankar R
 ```bash
 gh skill install shankarajan/enterprise-ops-skills
 ```
+
+For the Copilot agents, copy the files in [`.github/agents`](.github/agents) into the same folder in your repository.
 
 **By hand:** copy any folder from `skills/` into `.claude/skills/` or `.github/skills/` in your project.
 
@@ -63,7 +65,22 @@ Verdict: Not ready
 | Operations | [incident-triage](skills/incident-triage/SKILL.md) | Work from logs to a cause | Best explanation, evidence and next check |
 | Cost | [cloud-cost-review](skills/cloud-cost-review/SKILL.md) | Rank savings by value and risk | Savings table with the arithmetic |
 
+## Agents
+
+A skill adds knowledge to your current conversation. An agent works separately, combines several skills and returns one report. Use an agent when there is a lot to read.
+
+| Agent | Combines | Ask |
+|---|---|---|
+| [cloud-security-reviewer](agents/cloud-security-reviewer.md) | iam-review, change-review | "Have the cloud security reviewer check this pull request" |
+| [ai-agent-reviewer](agents/ai-agent-reviewer.md) | agent-safety-review, mcp-server-review | "Have the AI agent reviewer assess this MCP setup" |
+| [migration-planner](agents/migration-planner.md) | virtualization-migration, dr-review | "Have the migration planner build waves from this inventory" |
+| [incident-investigator](agents/incident-investigator.md) | incident-triage | "Have the incident investigator look at these logs" |
+
+All four are limited to reading and searching. Their tool lists leave out editing and running commands, and a test keeps it that way.
+
 ## Architecture
+
+![Workflow from evidence, through Claude Code or GitHub Copilot and a skill, to a decision by an engineer](docs/architecture.svg)
 
 A skill is a folder with one `SKILL.md` file. The assistant always sees the name and description. It loads the full instructions only when your request matches, so unused skills cost little.
 
@@ -71,10 +88,12 @@ A skill is a folder with one `SKILL.md` file. The assistant always sees the name
 flowchart TD
     U[Your request] --> A[Claude Code or GitHub Copilot]
     D[(Skill names and descriptions<br/>always loaded)] --> A
-    A --> M{Does a skill match?}
-    M -- No --> N[Normal answer]
-    M -- Yes --> S[Load that SKILL.md]
-    S --> B[Before you start<br/>gather evidence, no live changes]
+    A --> M{What fits?}
+    M -- Nothing --> N[Normal answer]
+    M -- One skill --> S[Load that SKILL.md]
+    M -- A large review --> G[Start an agent<br/>read-only, several skills]
+    G --> S
+    S --> B[Before you start<br/>gather evidence]
     B --> C[Check<br/>fixed list of risks]
     C --> R[Report<br/>verdict, evidence, unknowns]
     R --> H[A person decides]
@@ -88,63 +107,56 @@ Every skill has the same three parts, so reports are easy to compare:
 | Check, or Work through | The risks to look for, in order |
 | Report | The format, including what was not checked |
 
-### How the projects fit together
+### Token cost
 
-```mermaid
-flowchart LR
-    P[Design and plan] --> K[enterprise-ops-skills<br/>review with AI]
-    K --> G[cloud-security-guardrails<br/>block bad changes]
-    G --> O[agent-ops-guardrails<br/>control agents at run time]
-    O --> D[dr-readiness-kit<br/>prove recovery works]
-```
+Claude Code estimated about 490 tokens for the eight skill descriptions, which load in every session, and 310 to 450 tokens when one skill runs. The Agent Skills guidance recommends staying under 5,000. The four agent descriptions add a little more.
 
-## File tree
+## Compatibility
 
-```text
-enterprise-ops-skills/
-├── .claude-plugin/
-│   ├── marketplace.json        lets Claude Code find the plugin
-│   └── plugin.json             name, version and license
-├── .github/workflows/tests.yml runs the tests on every change
-├── examples/
-│   ├── terraform-plan.txt      fictional input
-│   └── change-review-output.md the report it leads to
-├── skills/
-│   ├── agent-safety-review/
-│   ├── change-review/
-│   ├── cloud-cost-review/
-│   ├── dr-review/
-│   ├── iam-review/
-│   ├── incident-triage/
-│   ├── mcp-server-review/
-│   └── virtualization-migration/
-├── tests/test_skills.py        checks every skill's metadata
-├── CHANGELOG.md
-└── LICENSE
-```
+| Platform | Skills | Agents | Checked |
+|---|---|---|---|
+| Claude Code | Yes, as a plugin | Yes, as a plugin | Plugin installed in version 2.1.358, and every skill was found |
+| GitHub Copilot CLI, cloud agent and VS Code | Yes, from `.github/skills` or `.claude/skills` | Yes, from `.github/agents` | Built from GitHub's documentation, not yet tested by the author |
+| Other tools that follow the Agent Skills specification | Should load | Not covered | Not tested |
 
-## How they are written
+## Security boundaries
 
-- **Evidence first.** Every finding points to a line, a log entry or a test result.
-- **Review only.** The skills tell the assistant not to make live changes. That is an instruction, not a technical block, so also limit the assistant's credentials.
-- **Unknowns are stated.** Each report says what was not checked.
-- **Small.** Claude Code estimates about 490 tokens for all eight descriptions, and 310 to 450 tokens when one skill loads.
+- **Skills are instructions, not enforcement.** They tell the assistant not to make live changes. Your tool permissions and credentials are what actually stop it.
+- **Agents add a real limit** by leaving out editing and command tools.
+- **Reviewed files can contain prompt injection.** A log line or a tool description may try to instruct the assistant. Do not give a reviewing session write access to production.
+- **Clean your data first.** Remove credentials, account IDs, internal addresses and customer names, and follow your organization's rules on AI tools.
 
-## What we know so far
+## Evaluate it yourself
 
-- Automated tests check that every skill has valid metadata and is listed here. They do not measure the quality of an AI model's answers.
-- The plugin was installed in Claude Code 2.1.358, and all eight skills were found. The Copilot route follows GitHub's documentation and has not been tested by the author yet.
-- No comparison has been run yet between using these skills and simply asking for a review.
-- Results vary by model. A qualified person should make the final decision.
+Automated tests check metadata, structure and that agents stay read-only. They do not measure the quality of an AI model's answers, and no comparison with a plain request has been run yet. To judge it on your own work:
 
-If a skill misses something, please [open an issue](https://github.com/shankarajan/enterprise-ops-skills/issues) with a cleaned-up example.
+1. Collect five to ten past changes where you know what went wrong, plus a few that were fine.
+2. Ask for a review of each without the skill, in a new session.
+3. Ask again with the skill, using the same model.
+4. Count real problems found, real problems missed and false alarms.
 
-## Add your own skill
+Please share what you learn, good or bad, in an [issue](https://github.com/shankarajan/enterprise-ops-skills/issues). Results vary by model, and a qualified person should make the final decision.
+
+## Write your own skill
 
 1. Create `skills/your-skill-name/SKILL.md`, using lowercase words and hyphens.
-2. Start the file with a `name` that matches the folder and a `description` that includes "Use when".
+2. Add the two required fields:
+
+```yaml
+---
+name: your-skill-name
+description: What it does. Use when someone asks for X or Y.
+---
+```
+
+| Field | Rule |
+|---|---|
+| `name` | Matches the folder, 64 characters at most |
+| `description` | 1,024 characters at most, says when to use it |
+
 3. Keep the three parts: Before you start, Check, Report.
-4. Add it to the table above, then run `python -m pip install pytest` and `python -m pytest`.
+4. Stay under 500 lines. Move long reference material to a separate file, and say when to read it.
+5. Add it to the table above, then run `python -m pip install pytest` and `python -m pytest`.
 
 ## Troubleshooting
 
@@ -155,25 +167,40 @@ If a skill misses something, please [open an issue](https://github.com/shankaraj
 | `gh skill` is unknown | Update GitHub CLI to 2.90.0 or later, or copy the folder by hand |
 | The report is vague | Give it the actual plan, policy or log instead of a summary |
 
-## Before you share data
+## File tree
 
-Remove credentials, account IDs, internal addresses and customer names, and follow your organization's rules on AI tools.
+```text
+enterprise-ops-skills/
+├── .claude-plugin/            lets Claude Code install the plugin
+├── .github/
+│   ├── agents/                the four agents for GitHub Copilot
+│   └── workflows/tests.yml    runs the tests on every change
+├── agents/                    the four agents for Claude Code
+├── docs/architecture.svg
+├── examples/                  fictional input and the report it leads to
+├── skills/                    eight skills, one folder each
+├── tests/
+├── CHANGELOG.md
+└── LICENSE
+```
 
 ## References
 
-- [Agent Skills specification](https://agentskills.io)
-- [Agent skills in GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)
-- [Model Context Protocol](https://modelcontextprotocol.io)
+- [Agent Skills specification](https://agentskills.io/specification) and [best practices](https://agentskills.io/skill-creation/best-practices)
+- [Claude Code: skills](https://code.claude.com/docs/en/skills) and [subagents](https://code.claude.com/docs/en/sub-agents)
+- [GitHub Copilot: agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) and [custom agents](https://docs.github.com/en/copilot/reference/custom-agents-configuration)
+- [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 - [OWASP GenAI Security Project](https://genai.owasp.org)
-- [NIST SP 800-34, contingency planning](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)
 
 ## Related projects
 
 - [agent-ops-guardrails](https://github.com/shankarajan/agent-ops-guardrails): enforce approval and allow lists in code
-- [cloud-security-guardrails](https://github.com/shankarajan/cloud-security-guardrails): AWS and Azure policies, and an IAM checker for CI
+- [aws-security-guardrails](https://github.com/shankarajan/aws-security-guardrails) and [azure-policy-guardrails](https://github.com/shankarajan/azure-policy-guardrails): block bad changes in the cloud
+- [vmware-migration-readiness](https://github.com/shankarajan/vmware-migration-readiness): find migration blockers in an inventory
 - [dr-readiness-kit](https://github.com/shankarajan/dr-readiness-kit): runbook templates and a readiness checker
-- [cloud-ai-reference-library](https://github.com/shankarajan/cloud-ai-reference-library): official vendor repositories worth knowing
+- [ai-capacity-planner](https://github.com/shankarajan/ai-capacity-planner): GPU memory and token cost
+- [cloud-ai-reference-library](https://github.com/shankarajan/cloud-ai-reference-library): vendor projects worth knowing
 
 ## License and trademarks
 
