@@ -11,7 +11,7 @@ Dates and builds were checked in December 2026. **Look up the current ones befor
 | [3. Update NetScaler after a security bulletin](#3-update-netscaler-after-a-security-bulletin) | citrix-netscaler-review, change-review |
 | [4. Make remote access safer](#4-make-remote-access-safer) | citrix-netscaler-review |
 | [5. Keep data inside the session](#5-keep-data-inside-the-session) | citrix-netscaler-review |
-| [6. Find why sign-in is slow](#6-find-why-signin-is-slow) | incident-triage |
+| [6. Find why sign-in is slow](#6-find-why-sign-in-is-slow) | incident-triage |
 | [7. Prove that the site survives a failure](#7-prove-that-the-site-survives-a-failure) | dr-review |
 | [8. Move away from Citrix, or join two sites](#8-move-away-from-citrix-or-join-two-sites) | virtualization-migration |
 

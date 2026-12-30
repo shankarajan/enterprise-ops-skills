@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- New skill for VMware, VCF and NSX, with eight use cases.
+
 ## 0.4.1
 
 - Eight Citrix use cases, and Citrix version and licensing checks in the Citrix skill.

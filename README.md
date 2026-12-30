@@ -50,7 +50,7 @@ Verdict: Not ready
    The only SSH rule in this plan is being removed.
 ```
 
-[See the full example](examples/change-review-output.md), or [eight Citrix use cases](examples/citrix-use-cases.md) with the question to ask, what to provide and when you are finished.
+[See the full example](examples/change-review-output.md), or the use cases for [Citrix](examples/citrix-use-cases.md) and [VMware, VCF and NSX](examples/vmware-use-cases.md), with the question to ask, what to provide and when you are finished.
 
 ## All skills
 
@@ -67,6 +67,7 @@ Verdict: Not ready
 | Infrastructure | [gpu-platform-review](skills/gpu-platform-review/SKILL.md) | Check a shared GPU platform | Whether tenants can safely share it |
 | Infrastructure | [certificate-readiness](skills/certificate-readiness/SKILL.md) | Prepare for 100-day and 47-day certificates | Renewal plan and workload |
 | Infrastructure | [citrix-netscaler-review](skills/citrix-netscaler-review/SKILL.md) | Review Citrix and NetScaler, or an upgrade | Verdict, findings and a safe change order |
+| Infrastructure | [vmware-nsx-review](skills/vmware-nsx-review/SKILL.md) | Review vSphere, VCF or NSX, or a move to VCF 9 | Verdict, blockers and order of work |
 | Infrastructure | [virtualization-migration](skills/virtualization-migration/SKILL.md) | Plan moves between VMware, Nutanix, Hyper-V and cloud | Wave plan, blockers and runbooks |
 | Integration | [integration-review](skills/integration-review/SKILL.md) | Review connections between clouds, SaaS and agents | Risk table and the most dangerous link |
 | Integration | [integration-breach-scope](skills/integration-breach-scope/SKILL.md) | Respond to a stolen token or supplier breach | Reach, revocation order and open questions |
@@ -119,7 +120,7 @@ Every skill has the same three parts, so reports are easy to compare:
 
 ### Token cost
 
-For the first eight skills, Claude Code estimated about 490 tokens for all descriptions, which load in every session, and 310 to 450 tokens when one skill runs. There are now eighteen, so expect more than twice as much for descriptions. The Agent Skills guidance recommends staying under 5,000. The four agent descriptions add a little more.
+For the first eight skills, Claude Code estimated about 490 tokens for all descriptions, which load in every session, and 310 to 450 tokens when one skill runs. There are now nineteen, so expect more than twice as much for descriptions. The Agent Skills guidance recommends staying under 5,000. The four agent descriptions add a little more.
 
 ## Compatibility
 
@@ -188,7 +189,7 @@ enterprise-ops-skills/
 ├── agents/                    the four agents for Claude Code
 ├── docs/architecture.svg
 ├── examples/                  fictional input and the report it leads to
-├── skills/                    eighteen skills, one folder each
+├── skills/                    nineteen skills, one folder each
 ├── tests/
 ├── CHANGELOG.md
 └── LICENSE
