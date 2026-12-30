@@ -50,7 +50,7 @@ Verdict: Not ready
    The only SSH rule in this plan is being removed.
 ```
 
-[See the full example](examples/change-review-output.md)
+[See the full example](examples/change-review-output.md), or [eight Citrix use cases](examples/citrix-use-cases.md) with the question to ask, what to provide and when you are finished.
 
 ## All skills
 

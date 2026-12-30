@@ -18,14 +18,17 @@ Ask for a copy of ns.conf with passwords and keys removed, the build of every ap
 3. **Management.** The console answers only on an administration network, over HTTPS. Flag management enabled on other addresses.
 4. **TLS.** Old protocol versions are off, and a chosen cipher group is bound. If a setting is absent from the file, call it unknown, not safe. Check SSL profiles too.
 5. **Sign-in.** Remote access needs multifactor authentication, and LDAP is encrypted. Follow the policy bindings to confirm that no path skips a factor.
-6. **Behind the gateway.** StoreFront and Delivery Controllers use HTTPS, service accounts are limited, and the virtual desktop agents are supported versions.
-7. **Session policies.** Clipboard, drive, printer and USB sharing are off unless a group needs them. Stated defaults are not evidence.
-8. **Records.** Logs go to another system, and clocks are synchronized.
-9. **Availability.** Failover was tested, and the certificate, licence and build match on both nodes.
+6. **Behind the gateway.** StoreFront and Delivery Controllers use HTTPS, and service accounts are limited. If XML trust is on, security keys or a firewall limit which servers can use it.
+7. **Support and licensing.** Compare Citrix versions with the current product matrix. Confirm that every component activates through the License Activation Service, because file-based licensing ended in April 2026.
+8. **Session policies.** Clipboard, drive, printer and USB sharing are off unless a group needs them. Stated defaults are not evidence.
+9. **Records.** Logs go to another system, and clocks are synchronized.
+10. **Availability.** Failover was tested, and the certificate, licence and build match on both nodes.
 
 ## Adjust to the situation
 
 - **Upgrade:** compare the saved configuration before and after, and read the release notes for removed features.
+- **Citrix version upgrade:** choose the target from its end-of-life date and supported operating systems, and include StoreFront, desktop agents, provisioning, profiles and licensing.
+- **Contractors or personal devices:** test what can leave the session, starting with clipboard, drives and printing.
 - **Migration to another platform:** list every virtual server, policy and certificate, and mark those with no traffic as candidates for removal.
 - **After a security alert:** begin with exposure and signs of compromise, and leave hardening for later.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Eight Citrix use cases, and Citrix version and licensing checks in the Citrix skill.
+
 ## 0.4.0
 
 - Two new skills: Citrix and NetScaler review, and compliance evidence review.
