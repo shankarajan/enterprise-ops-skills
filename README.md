@@ -212,6 +212,9 @@ enterprise-ops-skills/
 - [dr-readiness-kit](https://github.com/shankarajan/dr-readiness-kit): runbook templates and a readiness checker
 - [ai-capacity-planner](https://github.com/shankarajan/ai-capacity-planner): GPU memory and token cost
 - [mobile-ai-secure-backend](https://github.com/shankarajan/mobile-ai-secure-backend), [agent-identity-register](https://github.com/shankarajan/agent-identity-register) and [certificate-47-day-readiness](https://github.com/shankarajan/certificate-47-day-readiness): working code for three of the newer skills
+- [agent-task-boundaries](https://github.com/shankarajan/agent-task-boundaries) and [rag-permission-tests](https://github.com/shankarajan/rag-permission-tests): limit what an agent can do, and prove AI search respects permissions
+- [cloud-integration-guardrails](https://github.com/shankarajan/cloud-integration-guardrails) and [integration-breach-response](https://github.com/shankarajan/integration-breach-response): govern connections between clouds, and act when one is breached
+- [netscaler-config-review](https://github.com/shankarajan/netscaler-config-review), [gpu-platform-security-baseline](https://github.com/shankarajan/gpu-platform-security-baseline) and [compliance-evidence-map](https://github.com/shankarajan/compliance-evidence-map): offline checks for NetScaler, shared GPUs and audit evidence
 - [cloud-ai-reference-library](https://github.com/shankarajan/cloud-ai-reference-library): vendor projects worth knowing
 
 ## License and trademarks
